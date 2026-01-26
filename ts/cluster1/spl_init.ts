@@ -129,6 +129,8 @@ console.log(receiver.publicKey);
         // I saw this when I added a few more steps and ran the code with the same keys
         if ( error instanceof SendTransactionError){
             const transactionErrorDetails = await  error.getLogs(connection);
+            console.log(transactionErrorDetails);
+            return
         }
 
         console.log(`Oops, something went wrong: ${error}`)

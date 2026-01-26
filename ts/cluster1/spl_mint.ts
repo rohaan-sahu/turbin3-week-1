@@ -67,6 +67,8 @@ const token_decimals = 1_000_000n;
     } catch(error) {
         if ( error instanceof SendTransactionError){
             const transactionErrorDetails = await  error.getLogs(connection);
+            console.log(transactionErrorDetails);
+            return
         }
 
         console.log(`Oops, something went wrong: ${error}`)
